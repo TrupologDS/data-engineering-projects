@@ -1,0 +1,76 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.jks
+
+# IDE and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and runtime files
+*.log
+logs/
+*.pid
+*.tmp
+tmp/
+temp/
+
+# Archives and saved course pages
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+*.html
+*.htm
+
+# Data files kept out of the public portfolio
+*.csv
+*.tsv
+*.jsonl
+*.parquet
+*.orc
+*.avro
+*.xlsx
+*.xls
+*.db
+*.sqlite
+*.sqlite3
+data/*
+!data/README.md
+
+# Notebook runtime artifacts
+.ipynb_checkpoints/
+
+# Airflow local state
+airflow.db
+airflow-webserver.pid
+standalone_admin_password.txt
+
+# Docker overrides
+docker-compose.override.yml

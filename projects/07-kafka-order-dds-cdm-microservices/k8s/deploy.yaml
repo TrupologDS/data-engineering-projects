@@ -1,0 +1,117 @@
+﻿apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dds-service
+  namespace: order-streaming
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: dds-service }
+  template:
+    metadata:
+      labels: { app: dds-service }
+    spec:
+      containers:
+        - name: dds-service
+          image: your-registry/dds-service:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5000
+          envFrom:
+            - configMapRef: { name: order-streaming-config }
+            - secretRef: { name: order-streaming-secrets }
+          env:
+            - name: KAFKA_CONSUMER_GROUP
+              value: dds-service
+            - name: KAFKA_SOURCE_TOPIC
+              valueFrom:
+                configMapKeyRef:
+                  name: order-streaming-config
+                  key: KAFKA_STG_SERVICE_ORDERS_TOPIC
+            - name: KAFKA_DESTINATION_TOPIC
+              valueFrom:
+                configMapKeyRef:
+                  name: order-streaming-config
+                  key: KAFKA_DDS_SERVICE_ORDERS_TOPIC
+          readinessProbe:
+            httpGet: { path: /health, port: 5000 }
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          livenessProbe:
+            httpGet: { path: /health, port: 5000 }
+            initialDelaySeconds: 30
+            periodSeconds: 20
+          resources:
+            requests: { cpu: "100m", memory: "256Mi" }
+            limits:   { cpu: "500m", memory: "512Mi" }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dds-service
+  namespace: order-streaming
+spec:
+  selector: { app: dds-service }
+  ports:
+    - name: http
+      port: 80
+      targetPort: 5000
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cdm-service
+  namespace: order-streaming
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: cdm-service }
+  template:
+    metadata:
+      labels: { app: cdm-service }
+    spec:
+      containers:
+        - name: cdm-service
+          image: your-registry/cdm-service:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5000
+          envFrom:
+            - configMapRef: { name: order-streaming-config }
+            - secretRef: { name: order-streaming-secrets }
+          env:
+            - name: KAFKA_CONSUMER_GROUP
+              value: cdm-service
+            - name: KAFKA_SOURCE_TOPIC
+              valueFrom:
+                configMapKeyRef:
+                  name: order-streaming-config
+                  key: KAFKA_DDS_SERVICE_ORDERS_TOPIC
+            - name: KAFKA_DESTINATION_TOPIC
+              value: ""
+          readinessProbe:
+            httpGet: { path: /health, port: 5000 }
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          livenessProbe:
+            httpGet: { path: /health, port: 5000 }
+            initialDelaySeconds: 30
+            periodSeconds: 20
+          resources:
+            requests: { cpu: "100m", memory: "256Mi" }
+            limits:   { cpu: "500m", memory: "512Mi" }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cdm-service
+  namespace: order-streaming
+spec:
+  selector: { app: cdm-service }
+  ports:
+    - name: http
+      port: 80
+      targetPort: 5000
+  type: ClusterIP
+
