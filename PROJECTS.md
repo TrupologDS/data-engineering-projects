@@ -52,7 +52,7 @@ Link: [projects/05-geo-datalake-user-marts](projects/05-geo-datalake-user-marts/
 
 ## 06. Restaurant Promotion Streaming Service
 
-Implements a Spark Structured Streaming service that reads restaurant promotion events from Kafka, joins active campaigns with PostgreSQL subscriber data, writes notification events back to Kafka, and stores feedback placeholders in PostgreSQL.
+Implements a Spark Structured Streaming service that reads restaurant promotion events from Kafka, joins active campaigns with PostgreSQL subscriber data, writes notification events back to Kafka, and stores feedback records in PostgreSQL.
 
 Main technologies: Spark Structured Streaming, Kafka, PostgreSQL, Python, SQL.
 

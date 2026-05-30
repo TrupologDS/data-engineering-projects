@@ -2,7 +2,7 @@
 
 ## Overview
 
-This project implements a Spark Structured Streaming service for restaurant promotion targeting. It reads active promotion events from Kafka, joins them with PostgreSQL subscriber data, writes notification events back to Kafka, and stores feedback placeholders in PostgreSQL.
+This project implements a Spark Structured Streaming service for restaurant promotion targeting. It reads active promotion events from Kafka, joins them with PostgreSQL subscriber data, writes notification events back to Kafka, and stores feedback records in PostgreSQL.
 
 ## Business Problem
 

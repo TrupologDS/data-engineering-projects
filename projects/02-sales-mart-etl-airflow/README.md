@@ -83,4 +83,4 @@ Place the project folder where Airflow can access the DAG, migrations, and SQL f
 
 ## Notes
 
-Credentials, API keys, original container instructions, and source data are excluded. The DAG keeps the original project logic but uses public-safe placeholders for personal API identifiers.
+Credentials, API keys, original container instructions, and source data are excluded. The DAG keeps the original project logic but uses public-safe sample values for personal API identifiers.

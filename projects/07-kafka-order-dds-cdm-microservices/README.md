@@ -30,7 +30,7 @@ Build deployable DDS and CDM services with Kafka consumers/producers, PostgreSQL
 - Kafka connector wrappers with manual offset commits.
 - Health endpoints for service probes.
 - Dockerfiles and Docker Compose for local container execution.
-- Kubernetes Deployment and Service manifests with public-safe image placeholders.
+- Kubernetes Deployment and Service manifests with public-safe example image names.
 
 ## Architecture / Data Flow
 
@@ -93,4 +93,4 @@ For Kubernetes, build and push your own images, update `k8s/deploy.yaml`, create
 
 ## Notes
 
-The original `.env` file contained real managed Kafka and PostgreSQL credentials and was excluded. Container registry names were replaced with placeholders.
+The original `.env` file contained real managed Kafka and PostgreSQL credentials and was excluded. Container registry names were replaced with public-safe example names.

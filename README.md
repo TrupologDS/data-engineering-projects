@@ -1,6 +1,8 @@
 # Data Engineering Portfolio
 
-This repository is a curated portfolio of completed, mentor-reviewed Data Engineering projects. The original project submissions were cleaned and adapted for public review: course pages, archives, credentials, local paths, and platform-specific instructions were removed, while the actual engineering logic was preserved.
+This repository is a curated portfolio of completed, mentor-reviewed Data Engineering projects.
+
+The original project submissions were cleaned and adapted for public review: course pages, archives, credentials, local paths, and platform-specific instructions were removed, while the actual engineering logic was preserved.
 
 The projects cover SQL data marts, Airflow orchestration, PostgreSQL and Vertica warehouses, Spark batch and streaming jobs, Kafka services, Docker, Kubernetes, and cloud-style object storage ingestion.
 
@@ -48,9 +50,13 @@ Each project folder contains its own README, the cleaned implementation files, a
 
 ## How to Review
 
-Start with [PROJECTS.md](PROJECTS.md) for a short project-by-project index. Then open individual project README files for architecture notes, file structure, and realistic run instructions. Data files, credentials, original archives, and saved course pages are intentionally not included.
+Start with [PROJECTS.md](PROJECTS.md) for a short project-by-project index.
+
+Then open individual project README files for architecture notes, file structure, and realistic run instructions.
+
+Data files, credentials, original archives, and saved course pages are intentionally not included.
 
 ## Contact
 
-GitHub: `<your-github>`  
-LinkedIn: `<your-linkedin>`
+- GitHub: [TrupologDS](https://github.com/TrupologDS)
+- Email: [sorocawrk@outlook.com](mailto:sorocawrk@outlook.com)
